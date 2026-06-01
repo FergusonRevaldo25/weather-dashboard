@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Weather & Region Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Favicon (optional) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'><path d='M6.5 2A4.5 4.5 0 0 0 2 6.5V15a4 4 0 0 0 4 4h2.5v2.5a1.5 1.5 0 0 0 3 0V19h5v2.5a1.5 1.5 0 0 0 3 0V19H22a4 4 0 0 0 4-4V6.5A4.5 4.5 0 0 0 21.5 2h-15Z'/></svg>"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🌦️ Weather & Region Monitor</h1>
+        <p class="subtitle">Real‑time conditions & 3‑day forecast</p>
+      </header>
+
+      <!-- Region controls -->
+      <div class="controls">
+        <div class="region-selector">
+          <label for="regionDropdown">📌 Preset regions:</label>
+          <select id="regionDropdown">
+            <option value="40.7128,-74.0060,New York">New York, USA</option>
+            <option value="51.5074,-0.1278,London">London, UK</option>
+            <option value="35.6895,139.6917,Tokyo">Tokyo, Japan</option>
+            <option value="-33.8688,151.2093,Sydney">Sydney, Australia</option>
+            <option value="48.8566,2.3522,Paris">Paris, France</option>
+            <option value="55.7558,37.6173,Moscow">Moscow, Russia</option>
+            <option value="19.0760,72.8777,Mumbai">Mumbai, India</option>
+            <option value="-23.5505,-46.6333,São Paulo">
+              São Paulo, Brazil
+            </option>
+          </select>
+          <button id="loadRegionBtn">Load</button>
+        </div>
+        <div class="custom-region">
+          <label for="citySearch">🔍 Add any city:</label>
+          <input
+            type="text"
+            id="citySearch"
+            placeholder="e.g., Berlin, Rome, Cairo"
+            list="citySuggestions"
+          />
+          <datalist id="citySuggestions">
+            <option value="Berlin"></option>
+            <option value="Rome"></option>
+            <option value="Cairo"></option>
+            <option value="Mexico City"></option>
+            <option value="Toronto"></option>
+            <option value="Seoul"></option>
+          </datalist>
+          <button id="searchCityBtn">Search</button>
+        </div>
+        <div class="refresh-control">
+          <span id="lastUpdate"></span>
+          <button id="manualRefreshBtn">⟳ Refresh now</button>
+        </div>
+      </div>
+
+      <!-- Loading & error messages -->
+      <div id="loadingMsg" class="info-message">📍 Loading weather data...</div>
+      <div id="errorMsg" class="error-message" style="display: none"></div>
+
+      <!-- Main dashboard cards -->
+      <div class="dashboard">
+        <!-- Current weather card -->
+        <div class="card current-weather">
+          <h2>🌡️ Current conditions</h2>
+          <div id="currentWeatherContent">
+            <div class="placeholder">Select a region to start</div>
+          </div>
+        </div>
+
+        <!-- 3-day forecast cards -->
+        <div class="card forecast">
+          <h2>📅 3‑Day Forecast</h2>
+          <div id="forecastContainer" class="forecast-cards">
+            <div class="placeholder">Forecast will appear here</div>
+          </div>
+        </div>
+
+        <!-- Additional info card (humidity / wind) -->
+        <div class="card extra-info">
+          <h2>💨 Additional details</h2>
+          <div id="extraContent">
+            <div class="placeholder">Humidity, wind speed & more</div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Data from Open‑Meteo • Updates every 5 minutes • Dashboard
+          auto‑refreshes
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
